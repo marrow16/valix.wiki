@@ -15,7 +15,7 @@ Check each element in an array value is of the correct type
 | `Message`          | string      | the violation message to be used if the constraint fails                                           |
 | `Stop`             | bool        | when set to true, Stop prevents further validation checks on the property if this constraint fails |
 
-### Example
+### Examples
 
 ```go
 package main

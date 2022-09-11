@@ -25,7 +25,7 @@ constraint is only checked when the specified when condition is met
 * `"<n"` - when the array index is less than **_n_**
 * `"n"` - when the array index is **_n_**
 
-### Example
+### Examples
 
 ```go
 package main
