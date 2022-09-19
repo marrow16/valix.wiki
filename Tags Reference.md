@@ -16,7 +16,7 @@ where the tokens correspond to various property validation options - as listed h
   </thead>
   <tbody>
     <tr>
-      <td><code>&amp;&lt;constraint-name&gt;{fields}</code></td>
+      <td><code>&amp;constraint-name{fields}</code></td>
       <td>
         <a href="/marrow16/valix/wiki/tags.constraint">[Full reference]</a>
         Adds a constraint to the property (shorthand way of specifying constraint without <code>constraint:</code> or <code>constraints:[]</code> prefix)
@@ -24,17 +24,33 @@ where the tokens correspond to various property validation options - as listed h
     </tr>
     <tr></tr>
     <tr>
-      <td><code>constraint:&lt;name&gt;{fields}</code></td>
+      <td><code>&amp;[condition,...]constraint-name{fields...}</code></td>
+      <td>
+        <a href="/marrow16/valix/wiki/tags.constraint">[Full reference]</a>
+        Adds a conditional constraint to the property - the constraint is only checked when the condition(s) are met
+      </td>
+    </tr>
+    <tr></tr>
+    <tr>
+      <td><code>&amp;&lt;expr&gt;constraint-name{fields...}</code></td>
+      <td>
+        <a href="/marrow16/valix/wiki/tags.constraint">[Full reference]</a>
+        Adds a conditional constraint to the property - the constraint is only checked when the <code>expr</code> evaluates to true
+      </td>
+    </tr>
+    <tr></tr>
+    <tr>
+      <td><code>constraint:constraint-name{fields}</code></td>
       <td>
         <a href="/marrow16/valix/wiki/tags.constraint">[Full reference]</a>
         Adds a constraint to the property (this token can be specified multiple times within the <code>v8n</code> tag.
-        The <code>&lt;name&gt;</code> must be a Valix common constraint or a previously registered constraint.
+        The <code>constraint-name</code> must be a Valix common constraint or a previously registered constraint.
         The constraint `fields` can optionally be set.
       </td>
     </tr>
     <tr></tr>
     <tr>
-      <td><code>constraints:[&lt;name&gt;{},...]</code></td>
+      <td><code>constraints:[constraint-name{},...]</code></td>
       <td>
         <a href="/marrow16/valix/wiki/tags.constraint">[Full reference]</a>
         Adds multiple constraints to the property
@@ -51,9 +67,9 @@ where the tokens correspond to various property validation options - as listed h
     <tr></tr>
     <tr>
       <td>
-        <code>mandatory:&lt;condition&gt;</code><br>
+        <code>mandatory:condition</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>mandatory:[&lt;condition&gt;,...]</code>
+        <code>mandatory:[condition,...]</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.mandatory">[Full reference]</a>
@@ -80,9 +96,9 @@ where the tokens correspond to various property validation options - as listed h
     <tr>
       <td><code>only</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>only:&lt;condition&gt;</code><br>
+        <code>only:condition</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>only:[&lt;condition&gt;,...]</code>
+        <code>only:[condition,...]</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.only">[Full reference]</a>
@@ -99,7 +115,7 @@ where the tokens correspond to various property validation options - as listed h
     </tr>
     <tr></tr>
     <tr>
-      <td><code>order:&lt;n&gt;</code></td>
+      <td><code>order:n</code></td>
       <td>
         <a href="/marrow16/valix/wiki/tags.order">[Full reference]</a>
         Specifies the order in which the property should be validated<br>
@@ -117,25 +133,25 @@ where the tokens correspond to various property validation options - as listed h
     <tr></tr>
     <tr>
       <td>
-        <code>required:&lt;condition&gt;</code><br>
+        <code>required:condition</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>required:[&lt;condition&gt;,...]</code>
+        <code>required:[condition,...]</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.mandatory">[Full reference]</a>
-        <em>same as <code>mandatory:&lt;condition&gt;</code></em>
+        <em>same as <code>mandatory:condition</code></em>
       </td>
     </tr>
     <tr></tr>
     <tr>
       <td>
-        <code>required_with:&lt;expr&gt;</code><br>
+        <code>required_with:expr</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>+:&lt;expr&gt;</code>
+        <code>+:expr</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.required_with">[Full reference]</a>
-        Specifies the JSON property is required according to the presence/non-presence of other properties (as determined by the <code>&lt;expr&gt;</code>)<br>
+        Specifies the JSON property is required according to the presence/non-presence of other properties (as determined by the <code>expr</code>)<br>
         You can also control the violation message used when the property is required but missing using a <code>required_with_msg:</code> or <code>+msg:</code> tag token
       </td>
     </tr>
@@ -154,57 +170,57 @@ where the tokens correspond to various property validation options - as listed h
     </tr>
     <tr></tr>
     <tr>
-      <td><code>type:&lt;type&gt;</code>
+      <td><code>type:type</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.type">[Full reference]</a>
         Specifies (overrides) the type expected for the JSON property value<br>
-        Where <code>&lt;type&gt;</code> must be one of (case-insensitive):<br>
+        Where <code>type</code> must be one of (case-insensitive):<br>
         &nbsp;&nbsp;&nbsp;<code>string</code>, <code>number</code>, <code>integer</code>, <code>boolean</code>, <code>object</code>, <code>array</code> or <code>any</code>
       </td>
     </tr>
     <tr></tr>
     <tr>
       <td>
-        <code>unwanted:&lt;condition&gt;</code><br>
+        <code>unwanted:condition</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>unwanted:[&lt;condition&gt;,...]</code>
+        <code>unwanted:[condition,...]</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.unwanted">[Full reference]</a>
-        Adds unwanted condition(s) for the property - where <code>&lt;condition&gt;</code> is a condition token (that may have been set during validation)<br>
+        Adds unwanted condition(s) for the property - where <code>condition</code> is a condition token (that may have been set during validation)<br>
         If the unwanted condition(s) is met but the property is present then this is a validation violation
       </td>
     </tr>
     <tr></tr>
     <tr>
       <td>
-        <code>unwanted_with:&lt;expr&gt;</code><br>
+        <code>unwanted_with:expr</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>-:&lt;expr&gt;</code>
+        <code>-:expr</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.unwanted_with">[Full reference]</a>
-        Specifies the JSON property is unwanted according to the presence/non-presence of other properties (as determined by the <code>&lt;expr&gt;</code>)<br>
+        Specifies the JSON property is unwanted according to the presence/non-presence of other properties (as determined by the <code>expr</code>)<br>
         You can also control the violation message used when the property is present but unwanted using a <code>unwanted_with_msg:</code> or <code>-msg:</code> tag token
       </td>
     </tr>
     <tr></tr>
     <tr>
       <td>
-        <code>when:&lt;condition&gt;</code><br>
+        <code>when:condition</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>when:[&lt;condition&gt;,...]</code>
+        <code>when:[condition,...]</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.when">[Full reference]</a>
-        Adds when condition(s) for the property - where <code>&lt;condition&gt;</code> is a condition token (that may have been set during validation)<br>
+        Adds when condition(s) for the property - where <code>condition</code> is a condition token (that may have been set during validation)<br>
         The property is only validated when these conditions are met
       </td>
     </tr>
     <tr></tr>
     <tr>
-      <td><code>obj.constraint:&lt;name&gt;{}</code></td>
+      <td><code>obj.constraint:constraint-name{}</code></td>
       <td>
         <a href="/marrow16/valix/wiki/tags.obj.constraint">[Full reference]</a>
         Sets a constraint on an entire object or array
@@ -237,13 +253,13 @@ where the tokens correspond to various property validation options - as listed h
     <tr></tr>
     <tr>
       <td>
-        <code>obj.when:&lt;token&gt;</code><br>
+        <code>obj.when:condition</code><br>
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<em>or</em><br>
-        <code>obj.when:[&lt;token&gt;,...]</code>
+        <code>obj.when:[condition,...]</code>
       </td>
       <td>
         <a href="/marrow16/valix/wiki/tags.obj.when">[Full reference]</a>
-        Adds when condition(s) for the object or array - where <code>&lt;condition&gt;</code> is a condition token (that may have been set during validation)<br>
+        Adds when condition(s) for the object or array - where <code>condition</code> is a condition token (that may have been set during validation)<br>
         The object/array is only validated when these conditions are met
       </td>
     </tr>
