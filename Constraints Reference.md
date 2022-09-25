@@ -16,6 +16,8 @@
 + [[DatetimeLessThanOther |constraint.DatetimeLessThanOther]]
 + [[DatetimePast |constraint.DatetimePast]]
 + [[DatetimePastOrPresent |constraint.DatetimePastOrPresent]]
++ [[DatetimeRange |constraint.DatetimeRange]]
++ [[DatetimeTimeOfDayRange |constraint.DatetimeTimeOfDayRange]]
 + [[DatetimeTolerance |constraint.DatetimeTolerance]]
 + [[DatetimeToleranceToNow |constraint.DatetimeToleranceToNow]]
 + [[DatetimeToleranceToOther |constraint.DatetimeToleranceToOther]]
