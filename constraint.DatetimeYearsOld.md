@@ -1,7 +1,10 @@
 ## Constraint: `DatetimeYearsOld`
 
 ### Description
+Check that a date (datetime represented as string or time.Time) meets the specified minimum and/or maximum years-old.  Can also be used to simply check a minimum age or maximum age
 
+Note: this constraint is strict - if the property value is not a valid ISO datetime then this constraint fails<br>
+If specified in the value being checked, the time portion is ignored (very few people know, or are expected to specify, their exact time of birth)
 
 ### Abbreviations
   `age`
@@ -20,3 +23,100 @@
 | `Stop`          | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                                                                                                                  |
 
 ### Examples
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/marrow16/valix"
+)
+
+func main() {
+    validator := &valix.Validator{
+        Properties: valix.Properties{
+            "dateOfBirth": {
+                Type: valix.JsonString,
+                Constraints: valix.Constraints{
+                    &valix.DatetimeYearsOld{
+                        Minimum:  18,
+                        Maximum:  30,
+                        ThisYear: true,
+                        Message:  "You must be between 18 and 30 to go on a Club 18-30 holiday!",
+                    },
+                },
+            },
+        },
+    }
+
+    now := time.Now()
+    years := time.Hour * 24 * 365
+
+    tenYearsAgo := now.Add(0 - (10 * years))
+    ok, violations, _ := validator.ValidateString(fmt.Sprintf(`{"dateOfBirth": "%s"}`, tenYearsAgo.Format("2006-01-02")))
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    fortyYearsAgo := now.Add(0 - (40 * years))
+    ok, violations, _ = validator.ValidateString(fmt.Sprintf(`{"dateOfBirth": "%s"}`, fortyYearsAgo.Format("2006-01-02")))
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    twentyYearsAgo := now.Add(0 - (20 * years))
+    ok, violations, _ = validator.ValidateString(fmt.Sprintf(`{"dateOfBirth": "%s"}`, twentyYearsAgo.Format("2006-01-02")))
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/PM1LfvyLcXE)
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/marrow16/valix"
+)
+
+type MyStruct struct {
+    DateOfBirth string `json:"dateOfBirth" v8n:"&age{min: 18, max: 30, ThisYear: true, msg: 'You must be between 18 and 30 to go on a Club 18-30 holiday!'}"`
+}
+
+var validator = valix.MustCompileValidatorFor(MyStruct{}, nil)
+
+func main() {
+    now := time.Now()
+    years := time.Hour * 24 * 365
+
+    tenYearsAgo := now.Add(0 - (10 * years))
+    ok, violations, _ := validator.ValidateString(fmt.Sprintf(`{"dateOfBirth": "%s"}`, tenYearsAgo.Format("2006-01-02")))
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    fortyYearsAgo := now.Add(0 - (40 * years))
+    ok, violations, _ = validator.ValidateString(fmt.Sprintf(`{"dateOfBirth": "%s"}`, fortyYearsAgo.Format("2006-01-02")))
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    twentyYearsAgo := now.Add(0 - (20 * years))
+    ok, violations, _ = validator.ValidateString(fmt.Sprintf(`{"dateOfBirth": "%s"}`, twentyYearsAgo.Format("2006-01-02")))
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/mX_WxSMVfi6)

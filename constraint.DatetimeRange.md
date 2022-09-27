@@ -1,7 +1,9 @@
 ## Constraint: `DatetimeRange`
 
 ### Description
+Check that a datetime (represented as string or time.Time) is within a specified time of day range
 
+Note: this constraint is strict - if the property value is not a valid ISO date/datetime then this constraint fails
 
 ### Abbreviations
   `dtrange`
@@ -18,3 +20,85 @@
 | `Stop`         | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                            |
 
 ### Examples
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/marrow16/valix"
+)
+
+func main() {
+    validator := &valix.Validator{
+        Properties: valix.Properties{
+            "testDate": {
+                Type: valix.JsonDatetime,
+                Constraints: valix.Constraints{
+                    &valix.DatetimeRange{
+                        Minimum: "2022-09-24",
+                        Maximum: "2022-09-25",
+                    },
+                },
+            },
+        },
+    }
+
+    ok, violations, _ := validator.ValidateString(`{"testDate": "2022-09-23T12:00:00Z"}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateString(`{"testDate": "2022-09-26T12:00:00Z"}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateString(`{"testDate": "2022-09-24T12:00:00Z"}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/ESjUu-hKEzx)
+
+```go
+package main
+
+import (
+    "fmt"
+    "time"
+
+    "github.com/marrow16/valix"
+)
+
+type MyStruct struct {
+    TestDate *time.Time `json:"testDate" v8n:"&dtrange{min:'2022-09-24', max:'2022-09-25'}"`
+}
+
+var validator = valix.MustCompileValidatorFor(MyStruct{}, nil)
+
+func main() {
+    ok, violations, _ := validator.ValidateString(`{"testDate": "2022-09-23T12:00:00Z"}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateString(`{"testDate": "2022-09-26T12:00:00Z"}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateString(`{"testDate": "2022-09-24T12:00:00Z"}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/0p4cwwn_nhs)
