@@ -1,4 +1,5 @@
 + [[ArrayConditionalConstraint |constraint.ArrayConditionalConstraint]]
++ [[ArrayDistinctProperty |constraint.ArrayDistinctProperty]]
 + [[ArrayOf |constraint.ArrayOf]]
 + [[ArrayUnique |constraint.ArrayUnique]]
 + [[ConditionalConstraint |constraint.ConditionalConstraint]]
@@ -24,6 +25,7 @@
 + [[DatetimeYearsOld | constraint.DatetimeYearsOld]]
 + [[EqualsOther |constraint.EqualsOther]]
 + [[FailWhen |constraint.FailWhen]]
++ [[FailWith |constraint.FailWith]]
 + [[FailingConstraint |constraint.FailingConstraint]]
 + [[GreaterThan |constraint.GreaterThan]]
 + [[GreaterThanOrEqual |constraint.GreaterThanOrEqual]]

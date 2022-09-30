@@ -3,8 +3,11 @@
 ### Description
 Check that a date (datetime represented as string or time.Time) meets the specified minimum and/or maximum years-old.  Can also be used to simply check a minimum age or maximum age
 
-Note: this constraint is strict - if the property value is not a valid ISO datetime then this constraint fails<br>
-If specified in the value being checked, the time portion is ignored (very few people know, or are expected to specify, their exact time of birth)
+Notes:
++ If the value being checked contains a time (hh:mm:ss), it is ignored (very few people know, or are expected to specify, their exact time of birth)
++ If the value being checked is in the future - this constraint fails
++ If both `Minimum` and `Maximum` are set to zero (or less) then no check is performed
++ This constraint is strict - if the property value is not a valid ISO date/datetime then this constraint fails<br>
 
 ### Abbreviations
   `age`
