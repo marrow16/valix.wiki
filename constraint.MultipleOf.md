@@ -1,14 +1,90 @@
 ## Constraint: `MultipleOf`
 
 ### Description
+Check that an integer value is a multiple of a specific number
 
+_Note: By default, this constraint is non-strict - if the value being checked is not a numeric, this constraint does not fail (unless the `Strict` field is set)_
 
 ### Abbreviations
   `xof`
 
 ### Fields
-| Field       | Type      | Description     |
-|-------------|-----------|-----------------|
-| `Value` | | |
-| `Message`     | string | the violation message to be used if the constraint fails.  If empty, the default message is used   |
-| `Stop`        | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails |
+| Field     | Type   | Description                                                                                        |
+|-----------|--------|----------------------------------------------------------------------------------------------------|
+| `Value`   | int64  | the multiple of value to check                                                                     |
+| `Message` | string | the violation message to be used if the constraint fails.  If empty, the default message is used   |
+| `Stop`    | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails |
+| `Strict`  | bool   | when set to true, fails if the value being checked is not a correct type                           |
+
+
+### Examples
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/marrow16/valix"
+)
+
+func main() {
+    validator := &valix.Validator{
+        Properties: valix.Properties{
+            "foo": {
+                Type: valix.JsonInteger,
+                Constraints: valix.Constraints{
+                    &valix.MultipleOf{
+                        Value: 12,
+                    },
+                },
+            },
+        },
+    }
+
+    ok, violations, _ := validator.ValidateString(`{"foo": 10}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateString(`{"foo": 24}`)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/BicgKAFbSrp)
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/marrow16/valix"
+)
+
+type MyStruct struct {
+    Foo int `json:"foo" v8n:"&xof{12}"`
+}
+
+var validator = valix.MustCompileValidatorFor(MyStruct{}, nil)
+
+func main() {
+    my := &MyStruct{}
+
+    ok, violations, _ := validator.ValidateStringInto(`{"foo": 10}`, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateStringInto(`{"foo": 24}`, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/lFl8IJR_eNG)
