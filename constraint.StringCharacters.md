@@ -9,13 +9,24 @@ _Note: By default, this constraint is non-strict - if the value being checked is
   `strchars`
 
 ### Fields
-| Field            | Type                 | Description                                                                                                                                      |
-|------------------|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
-| `AllowRanges`    | []unicode.RangeTable | the ranges of characters (runes) that are allowed - each character in the string value must be in at least one of these                          |
-| `DisallowRanges` | []unicode.RangeTable | the ranges of characters (runes) that are not allowed - if any character in the string is in any of these ranges then the constraint is violated |
-| `Message`        | string               | the violation message to be used if the constraint fails.  If empty, the default message is used                                                 |
-| `Stop`           | bool                 | when set to true, Stop prevents further validation checks on the property if this constraint fails                                               |
-| `Strict`         | bool                 | when set to true, fails if the value being checked is not a correct type                                                                         |
+| Field                 | Type                 | Description                                                                                                                                      |
+|-----------------------|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| `AllowRanges`         | []unicode.RangeTable | the ranges of characters (runes) that are allowed - if this slice is non-empty, each character must be in at least one of these                  |
+| `NamedAllowRanges`    | []string             | the named ranges of characters (runes) that are allowed - if this slice is non-empty, each character must be in at least one of these            |
+| `DisallowRanges`      | []unicode.RangeTable | the ranges of characters (runes) that are not allowed - if any character in the string is in any of these ranges then the constraint is violated |
+| `NamedDisallowRanges` | []string             | the named ranges of characters (runes) that are not allowed - if any character is in any of these ranges then the constraint is violated         |
+| `Message`             | string               | the violation message to be used if the constraint fails.  If empty, the default message is used                                                 |
+| `Stop`                | bool                 | when set to true, Stop prevents further validation checks on the property if this constraint fails                                               |
+| `Strict`              | bool                 | when set to true, fails if the value being checked is not a correct type                                                                         |
+
+For the `NamedAllowRanges` and `NamedDisallowRanges` fields, the range names can be:
++ `"BMP"`, `"SMP"` or `"SIP"` (Basic Multilingual Plane, Supplementary Multilingual Plane or Supplementary Ideographic Plane respectively)
++ any name from `unicode.Categories` prefixed with `"Category-"`
++ any name from `unicode.Scripts` prefixed with `"Script-"`
++ any name from `unicode.Properties` prefixed with `"Property-"`
++ any name from `unicode.FoldCategory` prefixed with `"FoldCategory-"`
++ any name from `unicode.FoldScript` prefixed with `"FoldScript-"`
+
 
 ### Examples
 ```go
