@@ -13,7 +13,6 @@ _Note: By default, this constraint is non-strict - if the value being checked is
 |---------------------|--------|---------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Value`             | int    | the exact length expected                                                                                                                               |
 | `UseRuneLen`        | bool   | if set to true, uses the rune length (true Unicode length) to check length of string                                                                    |
-| `Value`             | int    | the exact length expected                                                                                                                               |
 | `NormalisationForm` | string | is the optional unicode normalisation form to be used prior to checking length (no unicode normalisation is performed if this is empty or unknown form) |
 | `Stop`              | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                      |
 | `Strict`            | bool   | when set to true, fails if the value being checked is not a correct type                                                                                |
@@ -30,7 +29,6 @@ import (
 
 func main() {
     validator := &valix.Validator{
-        UseNumber: true,
         Properties: valix.Properties{
             "foo": {
                 Type: valix.JsonString,

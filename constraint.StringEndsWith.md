@@ -31,7 +31,6 @@ import (
 
 func main() {
     validator := &valix.Validator{
-        UseNumber: true,
         Properties: valix.Properties{
             "foo": {
                 Type: valix.JsonString,
