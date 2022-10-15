@@ -1,15 +1,198 @@
 ## Constraint: `StringGreaterThanOrEqualOther`
 
 ### Description
+Check that a string value is greater than or equal to another named property value
 
+_Note: this constraint is strict - if either property value is not a string then this constraint fails_
 
 ### Abbreviations
   `strgteo`
 
 ### Fields
-| Field       | Type      | Description     |
-|-------------|-----------|-----------------|
-| `PropertyName` | | |
-| `CaseInsensitive` | | |
-| `Message`     | string | the violation message to be used if the constraint fails.  If empty, the default message is used   |
-| `Stop`        | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails |
+| Field             | Type   | Description                                                                                        |
+|-------------------|--------|----------------------------------------------------------------------------------------------------|
+| `PropertyName`    | string | the property name of the other value to compare against                                            |
+| `CaseInsensitive` | bool   | when set, the comparison is case-insensitive                                                       |
+| `Message`         | string | the violation message to be used if the constraint fails.  If empty, the default message is used   |
+| `Stop`            | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails |
+
+Note: the `PropertyName` field can also be JSON dot notation path - where leading dots allow traversal up
+the object tree and names, separated by dots, allow traversal down the object tree.<br>
+A single dot at start is equivalent to no starting dot (i.e. a property name at the same level)
+
+### Examples
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/marrow16/valix"
+)
+
+func main() {
+    validator := &valix.Validator{
+        Properties: valix.Properties{
+            "start": {
+                Type: valix.JsonString,
+            },
+            "end": {
+                Type: valix.JsonString,
+                Constraints: valix.Constraints{
+                    &valix.StringGreaterThanOrEqualOther{
+                        PropertyName:    "start",
+                        CaseInsensitive: true,
+                    },
+                },
+            },
+        },
+    }
+
+    obj := `{"start": "b", "end": "a"}`
+    ok, violations, _ := validator.ValidateString(obj)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    obj = `{"start": "b", "end": "b"}`
+    ok, violations, _ = validator.ValidateString(obj)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    obj = `{"start": "b", "end": "Baa"}`
+    ok, violations, _ = validator.ValidateString(obj)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/unNblDNJ2I_A)
+
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/marrow16/valix"
+)
+
+type MyStruct struct {
+    Start string `json:"start"`
+    End   string `json:"end" v8n:"&strgteo{property:'start', insensitive:true}"`
+}
+
+var validator = valix.MustCompileValidatorFor(MyStruct{}, nil)
+
+func main() {
+    my := &MyStruct{}
+
+    obj := `{"start": "b", "end": "a"}`
+    ok, violations, _ := validator.ValidateStringInto(obj, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    obj = `{"start": "b", "end": "B"}`
+    ok, violations, _ = validator.ValidateStringInto(obj, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    obj = `{"start": "b", "end": "Baa"}`
+    ok, violations, _ = validator.ValidateStringInto(obj, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/wNHOJbMx0T6)
+
+#### with relative array value...
+```go
+package main
+
+import (
+    "fmt"
+    "net/http"
+    "strings"
+
+    "github.com/marrow16/valix"
+)
+
+type StringsRequest struct {
+    Strings []string `json:"strings" v8n:"type:array,&aof{Type:'string', Constraints:[&acond{When:'!first', Constraint:&strgteo{PropertyName:'[-1]',insensitive:true,Msg:'Must be greater or equal to previous'}}]}"`
+}
+
+var stringsReqValidator = valix.MustCompileValidatorFor(StringsRequest{}, nil)
+
+func main() {
+    stringsRequest := &StringsRequest{}
+
+    req := buildSimulatedHttpReq(`{"strings":["b","a","b"]}`)
+    ok, violations, _ := stringsReqValidator.RequestValidateInto(req, stringsRequest)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    req = buildSimulatedHttpReq(`{"strings":["b","B","Baa","baaaa"]}`)
+    ok, violations, _ = stringsReqValidator.RequestValidateInto(req, stringsRequest)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+
+func buildSimulatedHttpReq(body string) *http.Request {
+    req, _ := http.NewRequest("POST", "example.com/test", strings.NewReader(body))
+    return req
+}
+```
+[try on go-playground](https://go.dev/play/p/PdGSP8SRTrY)
+
+#### with path traversal...
+```go
+package main
+
+import (
+    "fmt"
+
+    "github.com/marrow16/valix"
+)
+
+type MyStruct struct {
+    Foo struct {
+        Bar string `json:"bar" v8n:"&strgteo{property:'..baz.qux',insensitive}"`
+    } `json:"foo"`
+    Baz struct {
+        Qux string `json:"qux"`
+    } `json:"baz"`
+}
+
+var validator = valix.MustCompileValidatorFor(MyStruct{}, nil)
+
+func main() {
+    my := &MyStruct{}
+
+    ok, violations, _ := validator.ValidateStringInto(`{"foo": {"bar": "A"}, "baz": {"qux": "b"}}`, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+
+    ok, violations, _ = validator.ValidateStringInto(`{"foo": {"bar": "b"}, "baz": {"qux": "A"}}`, my)
+    fmt.Printf("Passed? %v\n", ok)
+    for i, v := range violations {
+        fmt.Printf("Violation[%d] Message: %s, Property: %s, Path: %s\n", i+1, v.Message, v.Property, v.Path)
+    }
+}
+```
+[try on go-playground](https://go.dev/play/p/Qcj3do8P4xR)
