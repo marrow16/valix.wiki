@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.DatetimeGreaterThanOrEqual)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.DatetimeGreaterThanOther)
+
 ## Constraint: `DatetimeGreaterThanOrEqualOther`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a date/time (as an ISO string) value is greater than or equal to anot
 
 Note: this constraint is strict - if either of the compared values is not a valid ISO datetime then this constraint fails
 
-### Abbreviations
+### V8n Tag Abbreviation
   `dtgteo`
 
 ### Fields

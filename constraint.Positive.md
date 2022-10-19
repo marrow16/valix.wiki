@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.NotEqualsOther)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.PositiveOrZero)
+
 ## Constraint: `Positive`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a numeric value is positive
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a numeric, this constraint does not fail (unless the `Strict` field is set)_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `pos`
 
 ### Fields

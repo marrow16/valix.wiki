@@ -1,9 +1,13 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.ArrayDistinctProperty)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.ArrayUnique)
+
 ## Constraint: `ArrayOf`
 
 ### Description
 Check each element in an array value is of the correct type
 
-### Abbreviations
+### V8n Tag Abbreviation
   `aof`
 
 ### Fields

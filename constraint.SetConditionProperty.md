@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.SetConditionOnType)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.StringCharacters)
+
 ## Constraint: `SetConditionProperty`
 
 ### Description
@@ -8,7 +12,7 @@ This constraint is normally only used in Validator.Constraints
 
 _Note: The property value can be of any type (inc. null) or, indeed, the property may be missing_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `cpty`
 
 ### Fields

@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.GreaterThanOther)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.LengthExact)
+
 ## Constraint: `Length`
 
 ### Description
@@ -10,7 +14,7 @@ This constraint can be used for object, array and string property values - howev
 
 _Note: for string length checking, it is often better to use [[StringLength |constraint.StringLength]] (as it gives control over whether to use rune length)_ 
 
-### Abbreviations
+### V8n Tag Abbreviation
   `len`
 
 ### Fields

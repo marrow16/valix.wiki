@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.StringGreaterThanOrEqual)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.StringGreaterThanOther)
+
 ## Constraint: `StringGreaterThanOrEqualOther`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a string value is greater than or equal to another named property val
 
 _Note: this constraint is strict - if either property value is not a string then this constraint fails_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `strgteo`
 
 ### Fields

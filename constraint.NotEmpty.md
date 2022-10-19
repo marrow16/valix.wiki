@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.NetIsURL)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.NotEqualsOther)
+
 ## Constraint: `NotEmpty`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a map or slice property value is not empty (has properties or array e
 
 _Note: can also be used with string properties (and will check the string is not empty - same as [[StringNotEmpty |constraint.StringNotEmpty]])_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `notempty`
 
 ### Fields

@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.SetConditionIf)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.SetConditionProperty)
+
 ## Constraint: `SetConditionOnType`
 
 ### Description
@@ -30,7 +34,7 @@ Also, with `json.Number` values, the following condition tokens may be set
 When handling json.Number values, this constraint can be used in conjunction with a following [[FailWhen |constraint.FailWhen]] constraint
 to enforce failures in case of Inf, Nan or unparseable
 
-### Abbreviations
+### V8n Tag Abbreviation
   `ctype`
 
 ### Fields

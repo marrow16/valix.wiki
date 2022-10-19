@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.DatetimePastOrPresent)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.DatetimeTimeOfDayRange)
+
 ## Constraint: `DatetimeRange`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a datetime (represented as string or time.Time) is within a specified
 
 Note: this constraint is strict - if the property value is not a valid ISO date/datetime then this constraint fails
 
-### Abbreviations
+### V8n Tag Abbreviation
   `dtrange`
 
 ### Fields

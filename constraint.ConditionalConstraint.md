@@ -1,10 +1,14 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.ArrayUnique)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.ConstraintSet)
+
 ## Constraint: `ConditionalConstraint`
 
 ### Description
 
 Is a special constraint that wraps another constraint - but the wrapped constraint is only checked when the specified when conditions or other properties expression are met
 
-### Abbreviations
+### V8n Tag Abbreviation
 `cond`
 
 ### Fields

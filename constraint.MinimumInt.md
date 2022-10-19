@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.Minimum)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.MultipleOf)
+
 ## Constraint: `MinimumInt`
 
 ### Description
@@ -5,7 +9,7 @@ Check that an integer numeric value is greater than or equal to a specified mini
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a numeric, this constraint does not fail (unless the `Strict` field is set)_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `mini`
 
 ### Fields

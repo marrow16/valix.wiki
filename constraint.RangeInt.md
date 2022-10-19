@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.Range)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.SetConditionFrom)
+
 ## Constraint: `RangeInt`
 
 ### Description
@@ -5,7 +9,7 @@ Check that an integer value is within a specified minimum and maximum range
 
 _Note: By default, this constraint is non-strict - if the value being checked is not an integer, this constraint does not fail (unless the `Strict` field is set)_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `rangei`
 
 ### Fields

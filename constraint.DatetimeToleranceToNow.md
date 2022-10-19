@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.DatetimeTolerance)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.DatetimeToleranceToOther)
+
 ## Constraint: `DatetimeToleranceToNow`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a date/time (as an ISO string) value meets a tolerance against the cu
 
 Note: this constraint is strict - if the property value is not a valid ISO datetime then this constraint fails
 
-### Abbreviations
+### V8n Tag Abbreviation
   `dttolnow`
 
 ### Fields

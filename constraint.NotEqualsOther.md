@@ -1,9 +1,13 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.NotEmpty)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.Positive)
+
 ## Constraint: `NotEqualsOther`
 
 ### Description
 Check that a property value not equals the value of another named property
 
-### Abbreviations
+### V8n Tag Abbreviation
   `neqo`
 
 ### Fields

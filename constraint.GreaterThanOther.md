@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.DatetimeGreaterThanOrEqualOther)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.Length)
+
 ## Constraint: `GreaterThanOther`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a numeric value is greater than another named property value
 
 _Note: this constraint is strict - if either the current or other property is not numeric then this constraint fails_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `gto`
 
 ### Fields

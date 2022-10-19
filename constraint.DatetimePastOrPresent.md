@@ -1,9 +1,13 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.DatetimePast)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.DatetimeRange)
+
 ## Constraint: `DatetimePastOrPresent`
 
 ### Description
 Checks that a datetime/date (represented as string or time.Time) is in the past or present
 
-### Abbreviations
+### V8n Tag Abbreviation
   `dtpastp`
 
 ### Fields

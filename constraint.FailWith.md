@@ -1,9 +1,13 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.FailWhen)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.GreaterThan)
+
 ## Constraint: `FailWith`
 
 ### Description
 Is a utility constraint that fails when specified others property expression evaluates to true
 
-### Abbreviations
+### V8n Tag Abbreviation
   `failwith`
 
 ### Fields

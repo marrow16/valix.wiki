@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-lightgrey)](Constraints-Reference)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.ArrayDistinctProperty)
+
 ## Constraint: `ArrayConditionalConstraint`
 
 ### Description
@@ -5,7 +9,7 @@
 A special constraint that wraps another constraint - but the wrapped
 constraint is only checked when the specified when condition is met
 
-### Abbreviations
+### V8n Tag Abbreviation
   `acond`
 
 ### Fields

@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.ArrayConditionalConstraint)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.ArrayOf)
+
 ## Constraint: `ArrayDistinctProperty`
 
 ### Description
@@ -5,7 +9,7 @@ Check each object element in an array has a specified property that is distinct
 
 This differs from `ArrayUnique`, which checks for unique items in the array, whereas `ArrayDistinctProperty` checks objects within an array to ensure that a specific property is unique
 
-### Abbreviations
+### V8n Tag Abbreviation
   `adistinctp`
 
 ### Fields

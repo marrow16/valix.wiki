@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.SetConditionFrom)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.SetConditionOnType)
+
 ## Constraint: `SetConditionIf`
 
 ### Description
@@ -6,7 +10,7 @@ Is a special constraint that wraps another constraint and sets a condition based
 _Note: the wrapped constraint cannot add any violations and cannot stop the validation (i.e. it is called 'silently')_
 
 
-### Abbreviations
+### V8n Tag Abbreviation
   `cif`
 
 ### Fields

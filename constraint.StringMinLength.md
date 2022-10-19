@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.StringMaxLength)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.StringNoControlCharacters)
+
 ## Constraint: `StringMinLength`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a string has a minimum length
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `strmin`
 
 ### Fields

@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.LessThanOrEqual)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.LessThanOther)
+
 ## Constraint: `LessThanOrEqualOther`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a numeric value is less than or equal to another named property value
 
 _Note: this constraint is strict - if either the current or other property is not numeric then this constraint fails_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `lteo`
 
 ### Fields

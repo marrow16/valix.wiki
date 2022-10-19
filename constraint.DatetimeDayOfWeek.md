@@ -1,9 +1,13 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.ConstraintSet)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.DatetimeFuture)
+
 ## Constraint: `DatetimeDayOfWeek`
 
 ### Description
 Checks that a date (represented as string or time.Time) is an allowed day of the week
 
-### Abbreviations
+### V8n Tag Abbreviation
   `dtdow`
 
 ### Fields

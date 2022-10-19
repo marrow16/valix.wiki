@@ -1,3 +1,7 @@
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.GreaterThan)
+[![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
+[![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.GreaterThanOrEqualOther)
+
 ## Constraint: `GreaterThanOrEqual`
 
 ### Description
@@ -5,7 +9,7 @@ Check that a numeric value is greater than or equal to a specified value
 
 _Note: This constraint is stricter than Minimum, Maximum and Range constraints in that if the property value is not a numeric then this constraint fails_
 
-### Abbreviations
+### V8n Tag Abbreviation
   `gte`
 
 ### Fields
