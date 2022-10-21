@@ -297,6 +297,19 @@ _Note: By default, this constraint is non-strict - if the value being checked is
 </table>
 <em>Note: Post check indicates whether value is further checked after regexp match - for example, check digits on card numbers & barcodes</em>
 
+The preset tokens can also be used as constraints within `v8n` tags - for example...
+```go
+type MyStruct struct {
+    Foo `json:"foo" v8n:"&strpreset{preset:'publication'}"`
+}
+```
+can be expressed as...
+```go
+type MyStruct struct {
+    Foo `json:"foo" v8n:"&publication"`
+}
+```
+
 ### Examples
 ```go
 package main
