@@ -5,7 +5,7 @@
 ## Constraint: `StringValidCurrencyCode`
 
 ### Description
-Checks that a string is a valid ISO-4217 currency code
+Check that a string is a valid ISO-4217 currency code
 
 ### V8n Tag Abbreviation
   `strccy` (and `iso4217`,`iso4217-numeric`,`iso4217-alpha`)

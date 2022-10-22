@@ -5,7 +5,7 @@
 ## Constraint: `DatetimeFuture`
 
 ### Description
-Checks that a datetime/date (represented as string or time.Time) is in the future
+Check that a datetime/date (represented as string or time.Time) is in the future
 
 ### V8n Tag Abbreviation
   `dtfuture`

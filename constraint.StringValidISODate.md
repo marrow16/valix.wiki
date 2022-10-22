@@ -5,7 +5,7 @@
 ## Constraint: `StringValidISODate`
 
 ### Description
-Checks that a string value is a valid ISO8601 Date format (excluding time)
+Check that a string value is a valid ISO8601 Date format (excluding time)
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 

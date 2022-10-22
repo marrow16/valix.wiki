@@ -5,7 +5,7 @@
 ## Constraint: `StringValidJson`
 
 ### Description
-Checks that a string is valid json
+Check that a string is valid json
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 

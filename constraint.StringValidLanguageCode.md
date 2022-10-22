@@ -5,7 +5,7 @@
 ## Constraint: `StringValidLanguageCode`
 
 ### Description
-Checks that a string is a valid BCP-47 language code
+Check that a string is a valid BCP-47 language code
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 

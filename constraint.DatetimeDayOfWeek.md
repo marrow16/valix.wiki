@@ -5,7 +5,7 @@
 ## Constraint: `DatetimeDayOfWeek`
 
 ### Description
-Checks that a date (represented as string or time.Time) is an allowed day of the week
+Check that a date (represented as string or time.Time) is an allowed day of the week
 
 ### V8n Tag Abbreviation
   `dtdow`

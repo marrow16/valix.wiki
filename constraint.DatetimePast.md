@@ -5,7 +5,7 @@
 ## Constraint: `DatetimePast`
 
 ### Description
-Checks that a datetime/date (represented as string or time.Time) is in the past
+Check that a datetime/date (represented as string or time.Time) is in the past
 
 ### V8n Tag Abbreviation
   `dtpast`

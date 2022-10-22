@@ -5,7 +5,7 @@
 ## Constraint: `StringValidEmail`
 
 ### Description
-Checks that a string contains a valid email address (does not verify the email address!)
+Check that a string contains a valid email address (does not verify the email address!)
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 

@@ -5,7 +5,7 @@
 ## Constraint: `StringValidISODuration`
 
 ### Description
-Checks that a string value is a valid ISO8601 Duration
+Check that a string value is a valid ISO8601 Duration
 
 ### V8n Tag Abbreviation
   `strisodur`

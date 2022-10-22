@@ -5,7 +5,7 @@
 ## Constraint: `StringValidToken`
 
 ### Description
-Checks that a string matches one of a pre-defined list of tokens
+Check that a string matches one of a pre-defined list of tokens
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 

@@ -3,7 +3,7 @@
 [![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.DatetimeTolerance)
 
 ## Constraint: `DatetimeTimeOfDayRange`
-Checks that a datetime (represented as string or time.Time) is within a specified time of day range
+Check that a datetime (represented as string or time.Time) is within a specified time of day range
 
 ### Description
 

@@ -5,7 +5,7 @@
 ## Constraint: `StringValidTimezone`
 
 ### Description
-Checks that a string value is a valid timezone
+Check that a string value is a valid timezone
 
 ### V8n Tag Abbreviation
   `strtz`

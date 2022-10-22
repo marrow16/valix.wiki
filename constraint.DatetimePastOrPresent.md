@@ -5,7 +5,7 @@
 ## Constraint: `DatetimePastOrPresent`
 
 ### Description
-Checks that a datetime/date (represented as string or time.Time) is in the past or present
+Check that a datetime/date (represented as string or time.Time) is in the past or present
 
 ### V8n Tag Abbreviation
   `dtpastp`

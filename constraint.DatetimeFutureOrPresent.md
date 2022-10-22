@@ -5,7 +5,7 @@
 ## Constraint: `DatetimeFutureOrPresent`
 
 ### Description
-Checks that a datetime/date (represented as string or time.Time) is in the future or present
+Check that a datetime/date (represented as string or time.Time) is in the future or present
 
 ### V8n Tag Abbreviation
   `dtfuturep`

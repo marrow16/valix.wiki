@@ -5,7 +5,7 @@
 ## Constraint: `StringValidCardNumber`
 
 ### Description
-Checks that a string contains a valid card number according to Luhn Algorithm and checking that card number is 10 to 19 digits
+Check that a string contains a valid card number according to Luhn Algorithm and checking that card number is 10 to 19 digits
 
 _Note: By default, this constraint is non-strict - if the value being checked is not a string, this constraint does not fail (unless the `Strict` field is set)_
 
