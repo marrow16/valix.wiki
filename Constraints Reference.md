@@ -31,6 +31,8 @@
 + [[GreaterThanOrEqual |constraint.GreaterThanOrEqual]] | [[gte |constraint.GreaterThanOrEqual]]
 + [[GreaterThanOrEqualOther |constraint.GreaterThanOrEqualOther]] | [[gteo |constraint.GreaterThanOrEqualOther]]
 + [[GreaterThanOther |constraint.GreaterThanOther]] | [[gto |constraint.GreaterThanOther]]
++ [[IsNotNull |constraint.IsNotNull]] | [[notnull |constraint.IsNotNull]]
++ [[IsNull |constraint.IsNull]] | [[null |constraint.IsNull]]
 + [[Length |constraint.Length]] | [[len |constraint.Length]]
 + [[LengthExact |constraint.LengthExact]] | [[lenx |constraint.LengthExact]]
 + [[LessThan |constraint.LessThan]] | [[lt |constraint.LessThan]]

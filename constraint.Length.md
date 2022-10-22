@@ -1,4 +1,4 @@
-[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.GreaterThanOther)
+[![Prev](https://img.shields.io/badge/%3cPrev-9cf)](constraint.IsNull)
 [![Home](https://img.shields.io/badge/Home-9cf)](Constraints-Reference)
 [![Next](https://img.shields.io/badge/Next%3e-9cf)](constraint.LengthExact)
 
