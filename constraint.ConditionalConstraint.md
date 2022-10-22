@@ -12,11 +12,13 @@ Is a special constraint that wraps another constraint - but the wrapped constrai
 `cond`
 
 ### Fields
-| Field        | Type       | Description                                                                                               |
-|--------------|------------|-----------------------------------------------------------------------------------------------------------|
-| `When`       | []string   | is the condition tokens that determine when the wrapped constraint is checked                             |
-| `Others`     | OthersExpr | is the others (properties) expression to be evaluated to determine when the wrapped constraint is checked |
-| `Constraint` | Constraint | is the wrapped constraint                                                                                 |
+| Field           | Type       | Description                                                                                                                                                                                                 |
+|-----------------|------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `When`          | []string   | is the condition tokens that determine when the wrapped constraint is checked                                                                                                                               |
+| `Others`        | OthersExpr | is the others (properties) expression to be evaluated to determine when the wrapped constraint is checked                                                                                                   |
+| `Constraint`    | Constraint | is the wrapped constraint                                                                                                                                                                                   |
+| `FailNotMet`    | bool       | specifies that the conditional constraint should fail if the conditions are not met<br>By default, if the conditions are not met the conditional constraint passes (without calling the wrapped constraint) |
+| `NotMetMessage` | string     | is the message used when `FailNotMet` is set and the conditions are not met                                                                                                                                 |
 
 Note: Either or both the `When`/`Others` fields can be set.
 
