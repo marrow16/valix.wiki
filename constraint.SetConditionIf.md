@@ -24,7 +24,9 @@ _Note: the wrapped constraint cannot add any violations and cannot stop the vali
 
 ### Examples
 
-#### using `SetConditionIf` followed by a conditional constraint...
+<details>
+    <summary><strong>Using <code>SetConditionIf</code> followed by a conditional constraint...</strong></summary>
+
 The following examples show using `SetConditionIf` to determine if a value is all uppercase followed by a conditional constraint that is only checked when the value is _not_ all uppercase... 
 ```go
 package main
@@ -89,6 +91,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/53jjeeGSZ0e)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -135,3 +142,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/wQiQPKm068n)
+
+</details>

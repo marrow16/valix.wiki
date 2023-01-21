@@ -19,6 +19,9 @@ _Note: can also be used with string properties (and will check the string is not
 | `Stop`     | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -79,6 +82,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/eh-ZPivJnAB)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -135,3 +143,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/MnZaUtkby-2)
+
+</details>

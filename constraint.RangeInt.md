@@ -24,6 +24,9 @@ _Note: By default, this constraint is non-strict - if the value being checked is
 | `Strict`       | bool   | when set to true, fails if the value being checked is not a correct type                           |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -76,6 +79,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/nOMu1FPOEDC)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -120,3 +128,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/yy_2GIanBA1)
+
+</details>

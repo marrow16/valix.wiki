@@ -23,8 +23,9 @@ Is a special constraint that wraps another constraint - but the wrapped constrai
 Note: Either or both the `When`/`Others` fields can be set.
 
 ### Examples
+<details>
+    <summary><strong>Using <code>When</code> condition (programmatic) example...</strong></summary>
 
-#### using `When` condition...
 ```go
 package main
 
@@ -80,7 +81,11 @@ func buildSimulatedHttpReq(method string, body string) *http.Request {
 ```
 [try on go-playground](https://go.dev/play/p/T_96sluJt5V)
 
-#### using `Others` expression...
+</details>
+
+<details>
+    <summary><strong>Using <code>Others</code> expression (programmatic) example...</strong></summary>
+
 ```go
 package main
 
@@ -138,7 +143,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/D1vNvj3-h62)
 
-#### using `When` in `v8n` tag...
+</details>
+<br>
+<details>
+    <summary><strong>Using <code>When</code> condition (struct v8n tag) example...</strong></summary>
+
 ```go
 package main
 
@@ -186,7 +195,11 @@ func buildSimulatedHttpReq(method string, body string) *http.Request {
 ```
 [try on go-playground](https://go.dev/play/p/7q9l05CvBQB)
 
-#### using `Others` expression in `v8n` tag...
+</details>
+
+<details>
+    <summary><strong>Using <code>Others</code> expression (struct v8n tag) example...</strong></summary>
+
 ```go
 package main
 
@@ -231,3 +244,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/MvWnDGun0LN)
+
+</details>

@@ -25,6 +25,9 @@ the object tree and names, separated by dots, allow traversal down the object tr
 A single dot at start is equivalent to no starting dot (i.e. a property name at the same level)
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -76,6 +79,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/UxorXrcDX_q)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -119,7 +127,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/Je86UJXby_T)
 
-#### with relative array value...
+</details>
+
+<details>
+    <summary><strong>With relative array value...</strong></summary>
+
 ```go
 package main
 
@@ -162,7 +174,11 @@ func buildSimulatedHttpReq(body string) *http.Request {
 ```
 [try on go-playground](https://go.dev/play/p/EB4EDFrY9iI)
 
-#### with path traversal...
+</details>
+
+<details>
+    <summary><strong>With path traversal...</strong></summary>
+
 ```go
 package main
 
@@ -206,3 +222,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/HV5zK5tR2xV)
+
+</details>

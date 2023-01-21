@@ -26,6 +26,9 @@ _Note: The property value can be of any type (inc. null) or, indeed, the propert
 | `Format`       | string              | is an optional format string for dealing with non-string property values                                                                                                                          |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -88,6 +91,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/2Gir59hO7B6)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -130,3 +138,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/HcfVtpCKnVX)
+
+</details>

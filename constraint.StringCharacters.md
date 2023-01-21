@@ -33,6 +33,9 @@ For the `NamedAllowRanges` and `NamedDisallowRanges` fields, the range names can
 
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -75,9 +78,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/waOMksG4C8_k)
 
-<br>
+</details>
 
-#### _it is possible to initialise range tables within v8n tags..._
+<details>
+    <summary><strong>It is possible to initialise range tables within v8n tags...</strong></summary>
+
 However, even the simplest form can become very verbose - as the following example demonstrates for just normal numerics and superscript 1-3...
 ```go
 package main
@@ -161,3 +166,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/T5GX-plZx7I)
+
+</details>

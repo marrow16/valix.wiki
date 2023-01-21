@@ -18,6 +18,9 @@ Is a utility constraint that always fails
 | `StopAll` | bool   | when set to true, stops the entire validation                                                    |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -69,6 +72,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/Aji4Z85bV53)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -100,3 +108,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/UvX-JirXtrl)
+
+</details>

@@ -31,6 +31,9 @@ constraint is only checked when the specified when condition is met
 
 ### Examples
 
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -75,6 +78,10 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/vVrv4KBh6v4)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
 
 ```go
 package main
@@ -104,3 +111,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/oDhPD46YJWT)
+
+</details>

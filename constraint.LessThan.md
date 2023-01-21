@@ -20,6 +20,9 @@ _Note: This constraint is stricter than Minimum, Maximum and Range constraints i
 | `Stop`    | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails  |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -64,6 +67,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/Oqg0GQTDMh_9)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -102,3 +110,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/WmcAm3vEyXY)
+
+</details>

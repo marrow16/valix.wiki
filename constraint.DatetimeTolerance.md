@@ -25,6 +25,9 @@ Note: this constraint is strict - if the property value is not a valid ISO datet
 | `Stop`       | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                                                                                                                                                                                                                                                                                                     |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -66,6 +69,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/ic2qfjdoNqO)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -97,3 +105,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/bAge3kmGo9o)
+
+</details>

@@ -311,6 +311,9 @@ type MyStruct struct {
 ```
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -373,6 +376,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/qd8swRYiKmm)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -430,7 +438,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/YpwjoU_wPpy)
 
-#### registering your own preset...
+</details>
+<br>
+<details>
+    <summary><strong>Registering your own preset...</strong></summary>
+
 ```go
 package main
 
@@ -469,3 +481,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/xXgzarroOHz)
+
+</details>

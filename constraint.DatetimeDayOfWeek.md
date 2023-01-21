@@ -18,6 +18,9 @@ Check that a date (represented as string or time.Time) is an allowed day of the 
 | `Stop`    | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                                                                                                   |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -58,6 +61,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/Q0LD22mvpt6)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -91,3 +99,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/1lIo5VllVJp)
+
+</details>

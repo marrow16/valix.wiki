@@ -21,6 +21,9 @@ Is a utility constraint that can be used to set a condition in the `ValidatorCon
 | `Format`    | string              | is an optional format string for dealing with non-string property values                                                                                                                  |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -90,6 +93,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/xxtrxo1ZhRZ)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -135,3 +143,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/FlIwgLgmy4d)
+
+</details>

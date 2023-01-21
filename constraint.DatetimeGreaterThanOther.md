@@ -21,6 +21,10 @@ Note: this constraint is strict - if either of the compared values is not a vali
 | `Stop`         | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                            |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
+
 ```go
 package main
 
@@ -72,6 +76,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/1JD0VkNmAHG)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -115,7 +124,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/NAr3LLrwr8t)
 
-#### with relative array value...
+</details>
+<br>
+<details>
+    <summary><strong>With relative array value...</strong></summary>
+
 ```go
 package main
 
@@ -165,3 +178,5 @@ func buildSimulatedHttpReq(body string) *http.Request {
 }
 ```
 [try on go-playground](https://go.dev/play/p/nH0gKZtxYhI)
+
+</details>

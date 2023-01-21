@@ -18,6 +18,9 @@ Check that a datetime/date (represented as string or time.Time) is in the past
 | `Stop`     | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails                                                            |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -60,6 +63,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/gdDzRQMOdN1)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -93,3 +101,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/XLbFP5pBdHS)
+
+</details>

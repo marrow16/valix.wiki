@@ -19,6 +19,9 @@ Check that a property value not equals the value of another named property
 | `Strict`       | bool   | when set to true, fails if the other property is not present (even though the not equals would technically be ok)                                                                                                                                                                                                                                       |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -80,6 +83,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/_2QiXhjYMnh)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -129,3 +137,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/sAjj_HwpjEq)
+
+</details>

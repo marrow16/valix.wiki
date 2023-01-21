@@ -21,6 +21,9 @@ Check that a string value is a valid UUID
 | `Stop`            | bool   | when set to true, Stop prevents further validation checks on the property if this constraint fails |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -66,6 +69,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/SVagzjU9sQG)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -104,3 +112,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/eiup_31pGcr)
+
+</details>

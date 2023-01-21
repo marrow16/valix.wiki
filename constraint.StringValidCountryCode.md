@@ -28,6 +28,9 @@
 _Note: Without setting any of the `Allow...` fields, this constraint checks basic ISO3166-1 codes_
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -65,6 +68,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/0TCFJKSzxQA)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -97,3 +105,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/oGhhIBPSo8-)
+
+</details>

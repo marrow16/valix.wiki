@@ -21,6 +21,9 @@ The contained constraints are checked sequentially but the overall set stops on 
 | `Stop`        | bool         | when set to true, prevents further validation checks on the property if this constraint set fails                                                              |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -70,6 +73,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/KKtEY_txOkI)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -106,3 +114,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/WKq-qV588z4)
+
+</details>

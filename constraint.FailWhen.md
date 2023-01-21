@@ -19,6 +19,9 @@
 | `StopAll`    | bool     | when set to true, stops the entire validation                                                    |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -67,6 +70,11 @@ func buildSimulatedHttpReq(method string, body string) *http.Request {
 ```
 [try on go-playground](https://go.dev/play/p/OlamkLZvH_M)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -106,3 +114,5 @@ func buildSimulatedHttpReq(method string, body string) *http.Request {
 }
 ```
 [try on go-playground](https://go.dev/play/p/niS4fAHszYl)
+
+</details>

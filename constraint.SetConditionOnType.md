@@ -41,6 +41,9 @@ to enforce failures in case of Inf, Nan or unparseable
   none
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -121,6 +124,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/iC0SPrhPVGb)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -177,3 +185,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/ymx6kH1K1za)
+
+</details>

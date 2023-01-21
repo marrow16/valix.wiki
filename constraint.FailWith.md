@@ -19,6 +19,9 @@ Is a utility constraint that fails when specified others property expression eva
 | `StopAll`  | bool       | when set to true, stops the entire validation                                                    |
 
 ### Examples
+<details>
+    <summary><strong>Programmatic example...</strong></summary>
+
 ```go
 package main
 
@@ -65,6 +68,11 @@ func main() {
 ```
 [try on go-playground](https://go.dev/play/p/a5_Wt68jidG)
 
+</details>
+
+<details>
+    <summary><strong>Struct v8n tag example...</strong></summary>
+
 ```go
 package main
 
@@ -101,3 +109,5 @@ func main() {
 }
 ```
 [try on go-playground](https://go.dev/play/p/jCkglS3jJPH)
+
+</details>
